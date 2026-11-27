@@ -1,0 +1,32 @@
+
+backend:
+  name: github
+  repo: local/nova-tech
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: services
+    label: Services
+    folder: src/content/services
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string }
+      - { label: Category, name: category, widget: string }
+      - { label: Body, name: body, widget: markdown }
+      - { label: Image, name: image, widget: image, required: false }
+  - name: news
+    label: News
+    folder: src/content/news
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string }
+      - { label: Publication Date, name: pubDate, widget: datetime, type: date }
+      - { label: Body, name: body, widget: markdown }

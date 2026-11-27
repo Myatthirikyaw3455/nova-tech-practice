@@ -1,0 +1,56 @@
+---
+const { title = "NovaTech | Home" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">NovaTech</a>
+            <div>
+                <a href="/">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <slot/>
+    </main>
+    <footer>
+        <p>© 2026 NovaTech. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+
+<style>
+    body{
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #334155;
+    }
+    nav{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 8%;
+        background: #f1f5f9;
+    }
+    a{
+        color: #2563eb;
+        text-decoration: none;
+    }
+    footer{
+        padding: 20px;
+        text-align: center;
+        background: #f1f5f9;
+    }
+</style>

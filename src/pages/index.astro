@@ -1,0 +1,120 @@
+---
+import MainLayout from "../layouts/mainlayout.astro";
+import Counter from "../components/counter.jsx";
+import ServiceFilter from "../components/servicefilter.jsx";
+---
+<MainLayout title="NovaTech | Home">
+<section class="hero">
+    <h1>Welcome to NovaTech</h1>
+    <h2>Build something Amazing!</h2>
+    <p>We create modern digital experience for your business.</p>
+</section>
+
+<section class="counter-section">
+    <h2>Try our Interactive Counter</h2>
+    <Counter client:idle/>
+</section>
+
+<section class="service-filter-section">
+  <ServiceFilter client:visible />
+</section>
+</MainLayout>
+
+<style>
+    .hero{
+        padding: 100px 20px;
+        text-align: center;
+        background: #eff6ff;
+    }
+    .hero h1{
+        font-size: 42px;
+        color: #1e3a8a;
+    }
+    .hero p{
+        font-size: 18px;
+    }
+    .counter-section{
+        padding: 60px 20px;
+        text-align:center;
+    }
+
+    .service-filter-section {
+    padding: 60px 20px;
+    text-align: center;
+    background: #eff6ff;
+}
+
+.service-filter-section h2 {
+    font-size: 36px;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-buttons button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-buttons button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.service-card {
+    padding: 30px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card h3 {
+    color: #1e3a8a;
+    font-size: 22px;
+}
+
+.service-card p {
+    color: #475569;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .service-filter-section {
+        padding: 40px 15px;
+    }
+
+    .service-filter-section h2 {
+        font-size: 28px;
+    }
+
+    .service-card {
+        padding: 24px 15px;
+    }
+}
+</style>

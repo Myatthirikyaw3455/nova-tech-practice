@@ -1,0 +1,24 @@
+
+---
+import { getCollection } from "astro:content";
+const news = await getCollection("news");
+console.log(news.map((item) => item.id));
+---
+
+<h1>Latest News</h1>
+
+<div class="news">
+ {news.map((item: {
+  data: {
+    title: string;
+    description: string;
+    pubDate: Date;
+  }
+}) => (
+    <article>
+      <h2>{item.data.title}</h2>
+      <p>{item.data.description}</p>
+      <p>{item.data.pubDate.toDateString()}</p>
+    </article>
+  ))}
+</div>

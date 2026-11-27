@@ -1,0 +1,21 @@
+
+---
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const newsItems = await getCollection("news");
+
+  console.log("Generated News paths:", newsItems.map((item) => item.id));
+
+  return newsItems.map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+---
+<h1>{item.data.title}</h1>
+<p>{item.data.description}</p>
+<p>{item.data.pubDate.toDateString()}</p>
+<Content />

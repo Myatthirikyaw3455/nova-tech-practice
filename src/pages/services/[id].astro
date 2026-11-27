@@ -1,0 +1,22 @@
+
+---
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const services = await getCollection("services");
+
+  return services.map((service) => ({
+    params: { id: service.id },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+---
+
+<h1>{service.data.title}</h1>
+<p>{service.data.description}</p>
+<p>{service.data.category}</p>
+
+<Content />
