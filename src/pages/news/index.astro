@@ -25,38 +25,63 @@ const news = await getCollection("news");
 </MainLayout>
 
 <style>
-h1 {
-    margin-bottom: 30px;
-    margin-left: 30px;
+* {
+    box-sizing: border-box;
 }
 
-  .news {
+h1 {
+    margin: 30px;
+    color: #1e3a8a;
+    font-size: 36px;
+}
+
+.news {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 20px;
     padding: 30px;
-    display: flex;
-  
-  }
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
-  article {
+article {
+    min-width: 0;
     padding: 24px;
     background: #eff6ff;
     border-radius: 12px;
-  
-  }
-
-  footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 30px 20px;
-    text-align: center;
-    background: #eff6ff;
-    min-height: 100vh;
-    flex-direction: column;   
+    overflow-wrap: break-word;
 }
+
+article h2 {
+    color: #1e3a8a;
+    font-size: 24px;
+}
+
+article a {
+    text-decoration: none;
+}
+
+article p {
+    color: #475569;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) 
+    h1 {
+        font-size: 28px;
+        margin: 24px 15px;
+    }
+
+    .news {
+        grid-template-columns: 1fr;
+        padding: 15px;
+        gap: 16px;
+    }
+
+    article {
+        padding: 20px;
+    }
+
 </style>
 
 

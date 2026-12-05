@@ -38,27 +38,39 @@ const {
 
 
 <style>
-    body{
-        margin: 0;
-        font-family: Arial, sans-serif;
-        color: #334155;
-    }
-    nav{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 20px 8%;
-        background: #f1f5f9;
-    }
-    a{
-        color: #2563eb;
-        text-decoration: none;
-    }
-    footer{
-        padding: 20px;
-        text-align: center;
-        background: #f1f5f9;
-    }
+ 
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #334155;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #f1f5f9;
+}
+
+/* Navigation links */
+nav div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    background: #f1f5f9;
+}
 
 :global(body) {
     min-height: 100vh;
@@ -69,4 +81,19 @@ const {
 main {
     flex: 1;
 }
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 12px;
+    }
+
+    nav div {
+        justify-content: center;
+        gap: 12px;
+    }
+}
+
 </style>
