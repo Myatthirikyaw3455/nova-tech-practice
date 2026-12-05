@@ -1,5 +1,39 @@
-
 ---
+import MainLayout from "../../layouts/mainlayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const newsItems = await getCollection("news");
+
+  return newsItems.map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+---
+
+<MainLayout
+  title={`NovaTech | ${item.data.title}`}
+  description={item.data.description}
+>
+<div class="news-detail">
+  <h1>{item.data.title}</h1>
+  <p>{item.data.description}</p>
+  <p>{item.data.pubDate.toDateString()}</p>
+  <Content />
+   </div>
+</MainLayout>
+ <style>
+ .news-detail {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+  }
+  </style>
+<!-- ---
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -18,4 +52,4 @@ const { Content } = await render(item);
 <h1>{item.data.title}</h1>
 <p>{item.data.description}</p>
 <p>{item.data.pubDate.toDateString()}</p>
-<Content />
+<Content /> -->

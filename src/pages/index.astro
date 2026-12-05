@@ -3,8 +3,15 @@ import MainLayout from "../layouts/mainlayout.astro";
 import Counter from "../components/counter.jsx";
 import ServiceFilter from "../components/servicefilter.jsx";
 ---
-<MainLayout title="NovaTech | Home">
+<MainLayout
+    title="NovaTech | Home"
+    description="Discover NovaTech's web development, mobile app solutions, and modern digital services for your business."
+>
 <section class="hero">
+    <img
+  src="/images/teams.jpg"
+  alt="NovaTech team working together"
+/>
     <h1>Welcome to NovaTech</h1>
     <h2>Build something Amazing!</h2>
     <p>We create modern digital experience for your business.</p>
@@ -21,6 +28,14 @@ import ServiceFilter from "../components/servicefilter.jsx";
 </MainLayout>
 
 <style>
+  img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 30px auto;
+  border-radius: 12px;
+  }
     .hero{
         padding: 100px 20px;
         text-align: center;
@@ -116,5 +131,9 @@ import ServiceFilter from "../components/servicefilter.jsx";
     .service-card {
         padding: 24px 15px;
     }
+}
+
+:global(body) {
+  min-width: 1200px;
 }
 </style>

@@ -1,4 +1,68 @@
+---
+import MainLayout from "../../layouts/mainlayout.astro";
+import { getCollection } from "astro:content";
 
+const news = await getCollection("news");
+---
+
+<MainLayout
+  title="NovaTech | News"
+  description="Read the latest technology news, updates, and announcements from NovaTech."
+>
+  <h1>Latest News</h1>
+
+  <div class="news">
+    {news.map((item) => (
+      <article>
+        <a href={`/news/${item.id}/`}>
+    <h2>{item.data.title}</h2>
+        </a>
+        <p>{item.data.description}</p>
+        <p>{item.data.pubDate.toDateString()}</p>
+      </article>
+    ))}
+  </div>
+</MainLayout>
+
+<style>
+h1 {
+    margin-bottom: 30px;
+    margin-left: 30px;
+}
+
+  .news {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 30px;
+    display: flex;
+  
+  }
+
+  article {
+    padding: 24px;
+    background: #eff6ff;
+    border-radius: 12px;
+  
+  }
+
+  footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 20px;
+    text-align: center;
+    background: #eff6ff;
+    min-height: 100vh;
+    flex-direction: column;   
+}
+</style>
+
+
+
+
+<!-- 
 ---
 import { getCollection } from "astro:content";
 const news = await getCollection("news");
@@ -21,4 +85,4 @@ console.log(news.map((item) => item.id));
       <p>{item.data.pubDate.toDateString()}</p>
     </article>
   ))}
-</div>
+</div> -->
